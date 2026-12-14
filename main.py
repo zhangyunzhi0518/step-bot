@@ -346,7 +346,7 @@ if __name__ == "__main__":
         print("未正确配置账号密码，无法执行")
         exit(1)
     # 北京时间凌晨不执行：跑在 0-6 点会把当天的步数写成一个极小的值
-    if os.environ.get('SKIP_NIGHT', '1') == '1' and get_beijing_time().hour < 7:
+    if os.environ.get('SKIP_NIGHT', '0') == '1' and get_beijing_time().hour < 7:
         print('北京时间 %s，处于凌晨静默时段，本次跳过' % format_now())
         exit(0)
     min_step, max_step = get_min_max_by_time()
